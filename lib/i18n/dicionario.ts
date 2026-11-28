@@ -15057,6 +15057,8 @@ export const DICIONARIO: Traducoes = {
   // "Falta de pagamento" é o motivo de suspensão que lib/cobranca/sincronizar.ts grava;
   // components/admin/tenants/SuspendedBanner.tsx o traduz pela chave literal.
   "Falta de pagamento": { es: "Falta de pago" },
+  Uso: { es: "Uso" },
+  "WAHA sessions": { es: "Sesiones de WhatsApp (WAHA)" },
   // ─── fim do bloco do painel do dono ───
   // O aviso do espelho de etapa recusado (lib/agent-engine/edge/crm/move-lead-stage.ts),
   // gravado no idioma da organização (U14). Os detalhes vêm do sync e da tabela do espelho.
