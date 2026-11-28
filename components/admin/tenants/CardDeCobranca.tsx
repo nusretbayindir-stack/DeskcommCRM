@@ -15,7 +15,7 @@ import { useT } from "@/hooks/i18n/useT";
 import { apiClient } from "@/lib/api/client";
 import { ApiError } from "@/lib/api/types";
 import { documentoDoPagador } from "@/lib/cobranca/documento";
-import { ROTULO_DO_ESTADO } from "@/lib/cobranca/rotulos";
+import { rotuloDaSituacao } from "@/lib/cobranca/rotulo-da-situacao";
 import type { EstadoDaAssinatura } from "@/lib/cobranca/vocabulario";
 import { useIdioma } from "@/lib/i18n/IdiomaProvider";
 
@@ -33,16 +33,6 @@ export interface AssinaturaDoCard {
   provedor: string | null;
   plano_agendado_id: string | null;
   proximo_vencimento: string | null;
-}
-
-/**
- * `trial` com a data de fim já passada: o plano de 0 dia nasce assim (a
- * atribuição grava `trial_ate = agora`), e chamar isso de "Teste grátis" diz à
- * empresa que ela ainda tem um teste que já acabou. O estado gravado não muda;
- * só o rótulo conta o que de fato falta: o primeiro pagamento.
- */
-export function testeJaAcabou(a: Pick<AssinaturaDoCard, "estado" | "trial_ate">, agora = Date.now()): boolean {
-  return a.estado === "trial" && a.trial_ate !== null && new Date(a.trial_ate).getTime() <= agora;
 }
 
 /** `YYYY-MM-DD` do campo de data → fim daquele dia no fuso de quem clicou, em ISO UTC. */
@@ -180,7 +170,7 @@ export function CardDeCobranca({
             </>
           )}
           <dt className="text-muted-foreground">{t("Situação")}</dt>
-          <dd>{t(testeJaAcabou(assinatura) ? "Aguardando o primeiro pagamento" : ROTULO_DO_ESTADO[assinatura.estado])}</dd>
+          <dd>{t(rotuloDaSituacao(assinatura))}</dd>
           {assinatura.trial_ate && (
             <>
               <dt className="text-muted-foreground">{t("Teste grátis até")}</dt>
