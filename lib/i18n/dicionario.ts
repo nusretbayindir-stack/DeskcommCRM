@@ -15053,6 +15053,11 @@ export const DICIONARIO: Traducoes = {
   "Teto de gasto com IA atingido — assumir a conversa":
     { es: "Se alcanzó el tope de gasto de IA — asume la conversación" },
   // ─── fim do bloco da U55 ───
+  // ─── O painel do dono no idioma de quem lê (U33/U40, conferência de 2026-11-08). Bloco do fork. ───
+  // "Falta de pagamento" é o motivo de suspensão que lib/cobranca/sincronizar.ts grava;
+  // components/admin/tenants/SuspendedBanner.tsx o traduz pela chave literal.
+  "Falta de pagamento": { es: "Falta de pago" },
+  // ─── fim do bloco do painel do dono ───
   // O aviso do espelho de etapa recusado (lib/agent-engine/edge/crm/move-lead-stage.ts),
   // gravado no idioma da organização (U14). Os detalhes vêm do sync e da tabela do espelho.
   "O assistente quis organizar um negócio de um funil que não é dele": {

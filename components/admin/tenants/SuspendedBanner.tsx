@@ -31,6 +31,20 @@ function formatRelativePtBr(
   return t("há {tempo}").replace("{tempo}", `${n} ${n > 1 ? t("anos") : t("ano")}`);
 }
 
+/**
+ * O motivo que o PRÓPRIO SISTEMA grava em `organizations.suspended_reason` é
+ * um texto fixo em português: "Falta de pagamento" (`MOTIVO_DA_SUSPENSAO`,
+ * `lib/cobranca/sincronizar.ts`) e "Aguardando o primeiro pagamento" (a
+ * cobrança de entrada, no banco). Esses dois saem no idioma de quem lê, cada
+ * um pela sua chave literal; o motivo que um administrador digitou é dado
+ * dele e sai como foi digitado. Em português o texto sai idêntico.
+ */
+function motivoNoIdioma(motivo: string, t: (texto: string) => string): string {
+  if (motivo === "Falta de pagamento") return t("Falta de pagamento");
+  if (motivo === "Aguardando o primeiro pagamento") return t("Aguardando o primeiro pagamento");
+  return motivo;
+}
+
 export function SuspendedBanner({ suspendedAt, reason }: SuspendedBannerProps) {
   const t = useT();
   return (
@@ -44,7 +58,7 @@ export function SuspendedBanner({ suspendedAt, reason }: SuspendedBannerProps) {
         <span className="font-semibold">{t("Tenant suspenso")}</span>{" "}
         {formatRelativePtBr(suspendedAt, t)}.{" "}
         <span className="text-amber-800 dark:text-amber-300">
-          {reason ?? t("Sem razão registrada.")}
+          {reason == null ? t("Sem razão registrada.") : motivoNoIdioma(reason, t)}
         </span>
       </p>
     </div>
