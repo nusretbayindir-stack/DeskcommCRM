@@ -53,7 +53,20 @@ describe("1. motivo de suspensão gravado pelo sistema", () => {
     // Se um destes textos mudar onde é gravado, a faixa deixa de traduzi-lo
     // em silêncio: este teste aponta a divergência.
     expect(ler("lib/cobranca/sincronizar.ts")).toContain('const MOTIVO_DA_SUSPENSAO = "Falta de pagamento";');
-    expect(ler("supabase/baseline.sql")).toContain("'cobranca', 'Aguardando o primeiro pagamento', null");
+    const baseline = ler("supabase/baseline.sql");
+    // A ÚLTIMA definição de cada função é a que o banco instala (baseline =
+    // dump + apêndice): procurar no arquivo inteiro acharia o corpo antigo.
+    for (const fn of ["fn_trial_na_criacao_da_org", "fn_create_tenant_with_owner"]) {
+      const i = baseline.lastIndexOf(`create or replace function public.${fn}`);
+      expect(i, fn).toBeGreaterThan(-1);
+      const corpo = baseline.slice(i, baseline.indexOf("$$;", i));
+      expect(corpo, fn).toContain("'cobranca', 'Aguardando o primeiro pagamento', null");
+    }
+    // E nenhum motivo FIXO novo passa por fn_suspender_organizacao sem a faixa conhecê-lo.
+    const fixos = new Set(
+      [...baseline.matchAll(/fn_suspender_organizacao\([^,()]+,\s*'[a-z_]+',\s*'([^']+)'/g)].map((m) => m[1]),
+    );
+    expect([...fixos].sort()).toEqual(["Aguardando o primeiro pagamento"]);
     const faixa = ler("components/admin/tenants/SuspendedBanner.tsx");
     expect(faixa).toContain('"Falta de pagamento"');
     expect(faixa).toContain('"Aguardando o primeiro pagamento"');
