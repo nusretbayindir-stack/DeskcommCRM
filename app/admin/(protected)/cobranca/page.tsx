@@ -5,7 +5,8 @@ import { CopiarLinkDePagamento } from "@/components/admin/cobranca/CopiarLinkDeP
 import { requirePlatformAdmin } from "@/lib/auth/requirePlatformAdmin";
 import { toleranciaDias } from "@/lib/cobranca/configuracao";
 import { lerRespostasDoMes, textoDasRespostas } from "@/lib/cobranca/respostas";
-import { ROTULO_DO_ERRO, ROTULO_DO_ESTADO } from "@/lib/cobranca/rotulos";
+import { rotuloDaSituacao } from "@/lib/cobranca/rotulo-da-situacao";
+import { ROTULO_DO_ERRO } from "@/lib/cobranca/rotulos";
 import { leituraAtrasada, lerVisaoGeral, montarChecklist } from "@/lib/cobranca/visao-geral";
 import type { ErroDeLeitura, EstadoDaAssinatura } from "@/lib/cobranca/vocabulario";
 import { traduzir } from "@/lib/i18n/dicionario";
@@ -123,7 +124,7 @@ export default async function CobrancaPage({ searchParams }: { searchParams: Pro
                   <td className="pr-4">
                     {textoDasRespostas(respostasDoMes.get(c.id) ?? null, cotaDoPlano.get(a.plano_id) ?? null, t)}
                   </td>
-                  <td className="pr-4">{t(ROTULO_DO_ESTADO[a.estado])}</td>
+                  <td className="pr-4">{t(rotuloDaSituacao(a, agora.getTime()))}</td>
                   <td className="pr-4">{quando(a.estado === "trial" ? a.trial_ate : a.proximo_vencimento)}</td>
                   <td className={a.estado === "em_atraso" ? "pr-4 text-error-fg" : "pr-4"}>{a.estado === "em_atraso" ? quando(a.vencida_desde) : "—"}</td>
                   <td className={atrasada ? "pr-4 text-error-fg" : "pr-4"}>{a.provedor ? quando(a.relida_em) : "—"}</td>
